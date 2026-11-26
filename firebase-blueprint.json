@@ -1,0 +1,396 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated SHL staff member, student, parent, or institutional partner profile with preferences and privacy consent.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "staff", "student", "parent", "partner"] },
+        "organization": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "language": { "type": "string", "enum": ["en", "hi", "es", "fr"] },
+        "highContrast": { "type": "boolean" },
+        "largeText": { "type": "boolean" },
+        "reducedMotion": { "type": "boolean" },
+        "consentEmail": { "type": "boolean" },
+        "consentWhatsapp": { "type": "boolean" },
+        "notificationCapWeekly": { "type": "number" },
+        "referralCode": { "type": "string", "maxLength": 40 },
+        "loyaltyPoints": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Prospective student, parent, or institutional inquiry with AI lead scoring and duplicate detection key.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "organization": { "type": "string", "maxLength": 160 },
+        "persona": { "type": "string", "enum": ["Student", "Parent", "School / College", "Corporate / NGO"] },
+        "programInterest": { "type": "string", "maxLength": 160 },
+        "source": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["New", "Contacted", "Qualified", "Proposal", "Converted", "Disqualified"] },
+        "duplicateKey": { "type": "string", "maxLength": 220 },
+        "aiScore": { "type": "number" },
+        "aiTier": { "type": "string", "maxLength": 40 },
+        "aiRationale": { "type": "string", "maxLength": 600 },
+        "aiNextAction": { "type": "string", "maxLength": 260 },
+        "assignedTo": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "email", "persona", "programInterest", "source", "status", "duplicateKey", "aiScore", "assignedTo", "createdAt", "updatedAt"]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "Customer 360 profile for students, parents, and institutional coordinators.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "roleType": { "type": "string", "enum": ["Student", "Parent", "Faculty Coordinator", "Partner Lead"] },
+        "orgName": { "type": "string", "maxLength": 160 },
+        "lifecycleStage": { "type": "string", "enum": ["Discovery", "Enquiry", "Applicant", "Enrolled", "Alumni", "Advocate"] },
+        "consentEmail": { "type": "boolean" },
+        "consentWhatsapp": { "type": "boolean" },
+        "loyaltyPoints": { "type": "number" },
+        "referralCode": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "lastInteraction": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "email", "roleType", "lifecycleStage", "createdAt", "updatedAt"]
+    },
+    "Organization": {
+      "title": "Organization",
+      "description": "Partner school, college, university, corporate, or NGO institution.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "type": { "type": "string", "enum": ["School", "College / University", "Corporate", "NGO / Foundation"] },
+        "tier": { "type": "string", "enum": ["Strategic", "Institutional", "Associate", "Prospect"] },
+        "city": { "type": "string", "maxLength": 80 },
+        "country": { "type": "string", "maxLength": 80 },
+        "primaryContactName": { "type": "string", "maxLength": 120 },
+        "primaryContactEmail": { "type": "string", "maxLength": 200 },
+        "activeStudentsCount": { "type": "number" },
+        "partnershipStatus": { "type": "string", "enum": ["Active", "Onboarding", "Renewal", "Prospect"] },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "type", "tier", "city", "country", "partnershipStatus", "createdAt", "updatedAt"]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Sales or institutional partnership deal in customizable pipeline stages.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "stage": { "type": "string", "maxLength": 60 },
+        "value": { "type": "number" },
+        "probability": { "type": "number" },
+        "contactName": { "type": "string", "maxLength": 120 },
+        "orgName": { "type": "string", "maxLength": 160 },
+        "programName": { "type": "string", "maxLength": 160 },
+        "expectedCloseDate": { "type": "string", "maxLength": 40 },
+        "assignedTo": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Open", "Won", "Lost"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "stage", "value", "probability", "contactName", "status", "createdAt", "updatedAt"]
+    },
+    "Program": {
+      "title": "Program",
+      "description": "Public SHL Global Youth Summit, Libre course, leadership workshop, or institutional program.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "isPublic": { "type": "boolean" },
+        "title": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Global Summit", "Workshop", "Libre by SHL", "Institutional Program"] },
+        "location": { "type": "string", "maxLength": 120 },
+        "dateRange": { "type": "string", "maxLength": 80 },
+        "fee": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 12 },
+        "capacity": { "type": "number" },
+        "enrolledCount": { "type": "number" },
+        "mentorName": { "type": "string", "maxLength": 120 },
+        "imageUrl": { "type": "string", "maxLength": 300 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Open", "Filling Fast", "Upcoming", "Completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "isPublic", "title", "category", "location", "dateRange", "fee", "capacity", "enrolledCount", "status", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer enquiry and SHL commitment tracker synced between portal and CRM.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "programName": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 180 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Submitted", "In Review", "Counselor Assigned", "Resolved", "Closed"] },
+        "continuitySummary": { "type": "string", "maxLength": 600 },
+        "promiseText": { "type": "string", "maxLength": 300 },
+        "promiseDueDate": { "type": "string", "maxLength": 40 },
+        "promiseFulfilled": { "type": "boolean" },
+        "assignedTo": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "customerName", "customerEmail", "programName", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Event or program registration with QR verification ticket code and progress tracking.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentEmail": { "type": "string", "maxLength": 200 },
+        "orgName": { "type": "string", "maxLength": 160 },
+        "programId": { "type": "string", "maxLength": 128 },
+        "programName": { "type": "string", "maxLength": 160 },
+        "ticketCode": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["Confirmed", "Pending Payment", "Waitlisted", "Cancelled"] },
+        "checkInStatus": { "type": "string", "enum": ["Not Checked In", "Checked In", "Completed"] },
+        "progressPercent": { "type": "number" },
+        "mentorName": { "type": "string", "maxLength": 120 },
+        "dateRange": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "studentName", "studentEmail", "programId", "programName", "ticketCode", "status", "checkInStatus", "progressPercent", "createdAt", "updatedAt"]
+    },
+    "TaskAppointment": {
+      "title": "TaskAppointment",
+      "description": "Staff task, SHL promise reminder, or customer counselor appointment.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["task", "appointment", "promise"] },
+        "title": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "timeSlot": { "type": "string", "maxLength": 40 },
+        "assigneeName": { "type": "string", "maxLength": 120 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "status": { "type": "string", "enum": ["Scheduled", "In Progress", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "kind", "title", "dueDate", "assigneeName", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Unified Email, WhatsApp, or Portal communication entry preserving customer continuity.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "contactName": { "type": "string", "maxLength": 120 },
+        "channel": { "type": "string", "enum": ["portal", "email", "whatsapp"] },
+        "senderRole": { "type": "string", "enum": ["staff", "customer", "ai"] },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 3000 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "contactName", "channel", "senderRole", "senderName", "body", "read", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Support request or complaint with SLA deadline and escalation level.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "enum": ["Registration", "Payments", "Academic / Program", "Technical", "Complaint"] },
+        "description": { "type": "string", "maxLength": 2000 },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Urgent"] },
+        "status": { "type": "string", "enum": ["Open", "In Progress", "Escalated", "Resolved", "Closed"] },
+        "slaDeadline": { "type": "string", "maxLength": 40 },
+        "escalationLevel": { "type": "number" },
+        "resolutionNotes": { "type": "string", "maxLength": 1500 },
+        "assignedTo": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "customerName", "subject", "category", "description", "priority", "status", "escalationLevel", "createdAt", "updatedAt"]
+    },
+    "DocumentRecord": {
+      "title": "DocumentRecord",
+      "description": "Secure Document Wallet metadata entry for student and partner paperwork.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Identity", "Academic Transcript", "Consent Form", "Brochure / MoU", "Certificate"] },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "fileSize": { "type": "string", "maxLength": 40 },
+        "verificationStatus": { "type": "string", "enum": ["Pending Review", "Verified", "Action Needed"] },
+        "linkedProgram": { "type": "string", "maxLength": 160 },
+        "privacyScope": { "type": "string", "enum": ["Private to Owner & SHL", "Institutional Partner Shared"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ownerName", "title", "category", "fileName", "verificationStatus", "privacyScope", "createdAt", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Segmented email or WhatsApp outreach campaign.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "channel": { "type": "string", "enum": ["Email", "WhatsApp", "Omnichannel"] },
+        "segment": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Draft", "Scheduled", "Active", "Completed"] },
+        "audienceCount": { "type": "number" },
+        "sentCount": { "type": "number" },
+        "openRate": { "type": "number" },
+        "conversionCount": { "type": "number" },
+        "subject": { "type": "string", "maxLength": 200 },
+        "scheduledDate": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "channel", "segment", "status", "audienceCount", "sentCount", "openRate", "conversionCount", "createdAt", "updatedAt"]
+    },
+    "AutomationRule": {
+      "title": "AutomationRule",
+      "description": "Executable CRM trigger-condition-action workflow.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "trigger": { "type": "string", "maxLength": 120 },
+        "condition": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 200 },
+        "isActive": { "type": "boolean" },
+        "runsCount": { "type": "number" },
+        "lastRunSummary": { "type": "string", "maxLength": 260 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "trigger", "condition", "action", "isActive", "runsCount", "createdAt", "updatedAt"]
+    },
+    "FeedbackEntry": {
+      "title": "FeedbackEntry",
+      "description": "Customer program rating, improvement suggestion, and SHL action loop.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "programName": { "type": "string", "maxLength": 160 },
+        "rating": { "type": "number" },
+        "category": { "type": "string", "enum": ["Program Quality", "Mentorship", "Support Experience", "Portal Usability"] },
+        "comment": { "type": "string", "maxLength": 1500 },
+        "shlResponse": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Received", "Actioned"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "customerName", "programName", "rating", "category", "comment", "status", "createdAt", "updatedAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Student verified certificate, skill badge, or mentor connection.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 160 },
+        "kind": { "type": "string", "enum": ["certificate", "badge", "mentor"] },
+        "issuerOrMentor": { "type": "string", "maxLength": 160 },
+        "credentialCode": { "type": "string", "maxLength": 64 },
+        "issuedDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Verified", "Connected", "Requested"] },
+        "description": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "studentName", "title", "kind", "issuerOrMentor", "credentialCode", "status", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Student and institutional community discussion thread.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "isPublished": { "type": "boolean" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorRole": { "type": "string", "maxLength": 60 },
+        "topic": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 180 },
+        "body": { "type": "string", "maxLength": 2000 },
+        "likesCount": { "type": "number" },
+        "repliesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "isPublished", "authorName", "authorRole", "topic", "title", "body", "likesCount", "repliesCount", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable compliance and RBAC audit entry.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "action": { "type": "string", "maxLength": 120 },
+        "module": { "type": "string", "maxLength": 80 },
+        "targetSummary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "actorEmail", "actorRole", "action", "module", "targetSummary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/User" }, "description": "User profiles, roles, language, accessibility and privacy consent settings." },
+    "/leads/{leadId}": { "schema": { "$ref": "#/entities/Lead" }, "description": "Staff CRM leads with AI scoring and duplicate signatures." },
+    "/contacts/{contactId}": { "schema": { "$ref": "#/entities/Contact" }, "description": "Customer 360 contacts directory." },
+    "/organizations/{orgId}": { "schema": { "$ref": "#/entities/Organization" }, "description": "Schools, colleges, corporates, and NGO partners." },
+    "/opportunities/{oppId}": { "schema": { "$ref": "#/entities/Opportunity" }, "description": "Sales and partnership deals in customizable pipelines." },
+    "/programs/{programId}": { "schema": { "$ref": "#/entities/Program" }, "description": "Public SHL summits, Libre modules, and workshops." },
+    "/enquiries/{enquiryId}": { "schema": { "$ref": "#/entities/Enquiry" }, "description": "Bidirectional customer enquiries and SHL commitment promises." },
+    "/registrations/{regId}": { "schema": { "$ref": "#/entities/Registration" }, "description": "Student and partner registrations with QR tickets." },
+    "/tasks_appointments/{itemId}": { "schema": { "$ref": "#/entities/TaskAppointment" }, "description": "Staff tasks, promises, and counselor appointments." },
+    "/messages/{msgId}": { "schema": { "$ref": "#/entities/Message" }, "description": "Unified Email, WhatsApp, and Portal messages." },
+    "/support_tickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Support tickets and complaint escalations." },
+    "/documents/{docId}": { "schema": { "$ref": "#/entities/DocumentRecord" }, "description": "Secure Document Wallet metadata." },
+    "/campaigns/{campaignId}": { "schema": { "$ref": "#/entities/Campaign" }, "description": "Segmented outreach campaigns." },
+    "/automations/{autoId}": { "schema": { "$ref": "#/entities/AutomationRule" }, "description": "Trigger-condition-action workflow automations." },
+    "/feedback/{feedbackId}": { "schema": { "$ref": "#/entities/FeedbackEntry" }, "description": "Customer ratings and actionable SHL feedback." },
+    "/achievements/{achId}": { "schema": { "$ref": "#/entities/Achievement" }, "description": "Digital certificates, badges, and mentor links." },
+    "/community_posts/{postId}": { "schema": { "$ref": "#/entities/CommunityPost" }, "description": "Student and institutional community discussions." },
+    "/audit_logs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable RBAC and activity audit logs." }
+  }
+}

@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-shl-navy: #080E1B;
+  --color-shl-navy-light: #131D35;
+  --color-shl-gold: #F2B528;
+  --color-shl-gold-hover: #DFA115;
+  --color-shl-gold-soft: #FEF7E0;
+  --color-shl-royal: #394A9A;
+  --color-shl-royal-soft: #EEF1FA;
+  --color-shl-canvas: #F5F6F8;
+  --color-shl-surface: #FFFFFF;
+  --color-shl-border: #E5E7EB;
+  --color-shl-muted: #526075;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-shl-navy);
+    background-color: var(--color-shl-canvas);
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-data {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Accessibility utility overrides driven by Customer Portal settings */
+html.a11y-large-text {
+  font-size: 112.5%;
+}
+
+html.a11y-high-contrast {
+  --color-shl-canvas: #FFFFFF;
+  --color-shl-border: #080E1B;
+  --color-shl-muted: #1E293B;
+}
+
+html.a11y-high-contrast .border-slate-200,
+html.a11y-high-contrast .border-\[\#E5E7EB\] {
+  border-color: #080E1B !important;
+}
+
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbar for tables & kanban columns */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}

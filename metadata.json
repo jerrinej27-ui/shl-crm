@@ -1,0 +1,8 @@
+{
+  "name": "NEXUS CRM — Social House Learning",
+  "description": "Intelligent customer-centric CRM and Student & Institutional Partner Experience Portal for Social House Learning (SHL).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
