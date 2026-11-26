@@ -1,11 +1,34 @@
+# NEXUS CRM
+
 <div align="center">
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+  <h1> NEXUS CRM </h1>
+  <p><strong>Beyond Contacts, Towards Connections.</strong></p>
 
-  <h1>Built with AI Studio</h2>
+  <p>A centralized Customer Relationship Management platform designed to streamline enquiries, manage leads, track interactions, and strengthen organisational relationships for Social House Learning (SHL).</p>
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
+  <p>
+    <img src="https://img.shields.io/badge/CRM-Management-blue?style=for-the-badge" />
+    <img src="https://img.shields.io/badge/Platform-Web%20Application-green?style=for-the-badge" />
+    <img src="https://img.shields.io/badge/Organization-SHL-purple?style=for-the-badge" />
+  </p>
 
 </div>
+
+---
+
+## About the Project
+
+NEXUS CRM is a web-based customer relationship management platform developed for Social House Learning (SHL). It provides a centralized workspace to manage enquiries, organise leads, monitor follow-ups, track activities, and improve communication and workflow management.
+
+## Core Modules
+
+- Dashboard and Analytics
+- Enquiry Management
+- Lead Management
+- Follow-up Tracking
+- Contact Management
+- Activity Monitoring
+- User and Role Management
+- Reports and Insights
+
